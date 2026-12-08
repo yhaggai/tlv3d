@@ -24,7 +24,8 @@
     "publish": "npm -w pipeline run publish --",
     "archive": "npm -w pipeline run archive --",
     "pull": "npm -w pipeline run pull --",
-    "deploy": "npm run build && npm -w pipeline exec tsx src/deploy.ts"
+    "deploy": "npm run build && npm -w pipeline exec tsx src/deploy.ts",
+    "city-lab": "npm -w pipeline exec tsx src/interactive.ts --"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
