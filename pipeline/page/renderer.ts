@@ -168,8 +168,8 @@ function sweep(tx: number, ty: number, lo: number, hi: number) {
   return [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m];
 }
 
-function buildGround(tx: number, ty: number, data?: TileObjects) {
-  const [x0, y0, x1, y1] = footprint(tx, ty);
+function buildGround(tx: number, ty: number, data?: TileObjects, bounds?: [number, number, number, number]) {
+  const [x0, y0, x1, y1] = bounds ?? footprint(tx, ty);
   // texture
   const cv = groundTexture.image as HTMLCanvasElement;
   const w = Math.ceil((x1 - x0) / GROUND_MPT), h = Math.ceil((y1 - y0) / GROUND_MPT);
@@ -2441,4 +2441,10 @@ declare global {
 }
 window.renderTile = renderTile;
 window.ready = true;
+
+if (params.get("interactive") === "1") {
+  const { startInteractive } = await import("./interactive.ts");
+  await startInteractive({ renderer, scene, objects, groundMesh, buildingMaterial, ground, buildObjects,
+    buildGround: (bounds, data) => buildGround(0, 0, data, bounds) });
+}
 
