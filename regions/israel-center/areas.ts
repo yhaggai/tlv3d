@@ -5,6 +5,7 @@
 import { defineAreas } from "../../pipeline/src/region.ts";
 
 export default defineAreas({
+  "azrieli-lab": { title: "Azrieli camera lab", bbox: [32.066, 34.783, 32.081, 34.800] },
   /** Jaffa → Yarkon Park → Ramat Gan, including the sea off the coast. */
   "tlv-core": {
     title: "Tel Aviv-Yafo · Ramat Gan",
